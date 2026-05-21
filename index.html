@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 5th Month Anniversary 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Satisfy&family=Noto+Sans+Malayalam:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --night: #04040f;
+    --deep: #07071a;
+    --moon-glow: #fff8e7;
+    --moon-core: #fffdf5;
+    --gold: #e8c97a;
+    --rose: #f4a4b8;
+    --lavender: #c4aee8;
+    --star: #ffffff;
+    --text-main: #f0e8d8;
+    --text-soft: #c8b89a;
+  }
+
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--night);
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-main);
+  }
+
+  /* ── STARFIELD ── */
+  #stars-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── MOON ── */
+  #moon-wrap {
+    position: fixed;
+    top: 6vh; right: 8vw;
+    z-index: 1;
+    animation: moonFloat 8s ease-in-out infinite;
+  }
+
+  @keyframes moonFloat {
+    0%,100% { transform: translateY(0px) rotate(-2deg); }
+    50%      { transform: translateY(-22px) rotate(2deg); }
+  }
+
+  .moon {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, var(--moon-core) 0%, #fef4c0 40%, #f0d97a 70%, #c8a93a 100%);
+    box-shadow:
+      0 0 30px 10px rgba(232,201,122,.45),
+      0 0 80px 30px rgba(232,201,122,.18),
+      0 0 160px 60px rgba(232,201,122,.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* craters */
+  .moon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 62% 28%, rgba(180,140,50,.35) 0%, transparent 14%),
+      radial-gradient(circle at 30% 65%, rgba(160,120,40,.28) 0%, transparent 10%),
+      radial-gradient(circle at 75% 60%, rgba(170,130,45,.22) 0%, transparent 8%),
+      radial-gradient(circle at 48% 48%, rgba(200,160,60,.10) 0%, transparent 30%);
+    border-radius: 50%;
+  }
+
+  /* terminator shadow */
+  .moon::after {
+    content: '';
+    position: absolute;
+    top: -5%; right: -5%;
+    width: 55%; height: 110%;
+    background: radial-gradient(ellipse at right, rgba(4,4,15,.7) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .moon-halo {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 44%, rgba(232,201,122,.06) 60%, transparent 80%);
+    animation: haloPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes haloPulse {
+    0%,100% { transform: scale(1); opacity: .7; }
+    50%      { transform: scale(1.08); opacity: 1; }
+  }
+
+  /* ── SHOOTING STARS ── */
+  .shoot {
+    position: fixed;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), #fff 60%, rgba(255,255,255,0));
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    animation: shoot var(--d) var(--delay) linear infinite;
+  }
+
+  @keyframes shoot {
+    0%   { opacity:0; transform: translateX(0) translateY(0); }
+    5%   { opacity:1; }
+    80%  { opacity:.6; }
+    100% { opacity:0; transform: translateX(var(--tx)) translateY(var(--ty)); }
+  }
+
+  /* ── PETALS / PARTICLES ── */
+  .petal {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50% 0 50% 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    animation: petalFall var(--pd) var(--pdelay) ease-in infinite;
+  }
+
+  @keyframes petalFall {
+    0%   { opacity:0; transform: translateY(-20px) rotate(0deg) scale(.8); }
+    10%  { opacity:.8; }
+    80%  { opacity:.5; }
+    100% { opacity:0; transform: translateY(100vh) rotate(720deg) scale(.5) translateX(40px); }
+  }
+
+  /* ── MAIN CONTAINER ── */
+  .scene {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 20px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown .9s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .tagline {
+    font-family: 'Satisfy', cursive;
+    font-size: clamp(13px, 3vw, 17px);
+    color: var(--gold);
+    letter-spacing: .15em;
+    margin-bottom: 10px;
+    opacity: .85;
+  }
+
+  .title {
+    font-family: 'Satisfy', cursive;
+    font-size: clamp(28px, 7vw, 52px);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 50%, var(--lavender) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(232,201,122,.5));
+  }
+
+  .subtitle {
+    margin-top: 8px;
+    font-size: clamp(12px, 2.5vw, 15px);
+    color: var(--text-soft);
+    letter-spacing: .3em;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* ── LETTER CARD ── */
+  .letter-card {
+    position: relative;
+    max-width: 680px;
+    width: 100%;
+    background:
+      linear-gradient(135deg,
+        rgba(232,201,122,.07) 0%,
+        rgba(15,10,30,.85) 40%,
+        rgba(10,8,25,.9) 100%);
+    border: 1px solid rgba(232,201,122,.18);
+    border-radius: 24px;
+    padding: clamp(28px, 6vw, 52px) clamp(24px, 6vw, 56px);
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 0 60px rgba(232,201,122,.06),
+      0 30px 80px rgba(0,0,0,.6),
+      inset 0 1px 0 rgba(232,201,122,.12);
+    animation: cardRise .9s .3s ease both, letterFloat 6s 1.2s ease-in-out infinite;
+  }
+
+  @keyframes cardRise {
+    from { opacity:0; transform: translateY(40px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  @keyframes letterFloat {
+    0%   { transform: translateY(0px)    rotate(0deg)   scale(1); 
+           box-shadow: 0 0 60px rgba(232,201,122,.06), 0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(232,201,122,.12); }
+    25%  { transform: translateY(-14px)  rotate(.4deg)  scale(1.005);
+           box-shadow: 0 0 80px rgba(232,201,122,.10), 0 50px 100px rgba(0,0,0,.5), inset 0 1px 0 rgba(232,201,122,.18); }
+    50%  { transform: translateY(-22px)  rotate(0deg)   scale(1.008);
+           box-shadow: 0 0 100px rgba(244,164,184,.12), 0 60px 120px rgba(0,0,0,.45), inset 0 1px 0 rgba(232,201,122,.2); }
+    75%  { transform: translateY(-14px)  rotate(-.4deg) scale(1.005);
+           box-shadow: 0 0 80px rgba(232,201,122,.10), 0 50px 100px rgba(0,0,0,.5), inset 0 1px 0 rgba(232,201,122,.18); }
+    100% { transform: translateY(0px)    rotate(0deg)   scale(1);
+           box-shadow: 0 0 60px rgba(232,201,122,.06), 0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(232,201,122,.12); }
+  }
+
+  /* corner ornaments */
+  .letter-card::before, .letter-card::after {
+    content: '✦';
+    position: absolute;
+    font-size: 18px;
+    color: rgba(232,201,122,.3);
+  }
+  .letter-card::before { top: 18px; left: 22px; }
+  .letter-card::after  { bottom: 18px; right: 22px; }
+
+  /* inner border glow */
+  .inner-border {
+    position: absolute; inset: 8px;
+    border-radius: 18px;
+    border: 1px solid rgba(232,201,122,.07);
+    pointer-events: none;
+  }
+
+  /* ── LETTER TEXT ── */
+  .to-line {
+    font-family: 'Satisfy', cursive;
+    font-size: 20px;
+    color: var(--rose);
+    margin-bottom: 24px;
+    opacity: .9;
+  }
+
+  .letter-body {
+    line-height: 2;
+    font-size: clamp(15px, 2.4vw, 18px);
+    font-weight: 300;
+    color: var(--text-main);
+  }
+
+  .letter-body p {
+    margin-bottom: 22px;
+    animation: fadeIn .6s ease both;
+  }
+
+  .letter-body p:nth-child(1)  { animation-delay: .6s; }
+  .letter-body p:nth-child(2)  { animation-delay: .8s; }
+  .letter-body p:nth-child(3)  { animation-delay: 1.0s; }
+  .letter-body p:nth-child(4)  { animation-delay: 1.2s; }
+  .letter-body p:nth-child(5)  { animation-delay: 1.4s; }
+  .letter-body p:nth-child(6)  { animation-delay: 1.6s; }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform: translateX(-12px); }
+    to   { opacity:1; transform: translateX(0); }
+  }
+
+  .heart-inline { color: var(--rose); }
+  .gold-word    { color: var(--gold); font-style: italic; }
+  .lav-word     { color: var(--lavender); }
+
+  .big-question {
+    font-family: 'Satisfy', cursive;
+    font-size: clamp(17px, 3.5vw, 24px);
+    color: var(--rose);
+    margin-top: 28px;
+    text-align: center;
+    animation: questionPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes questionPulse {
+    0%,100% { filter: drop-shadow(0 0 6px rgba(244,164,184,.4)); }
+    50%      { filter: drop-shadow(0 0 16px rgba(244,164,184,.8)); }
+  }
+
+  /* ── SIGN OFF ── */
+  .sign-off {
+    text-align: right;
+    margin-top: 32px;
+    font-family: 'Satisfy', cursive;
+    font-size: 20px;
+    color: var(--gold);
+    opacity: .9;
+  }
+
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,201,122,.25), transparent);
+    margin: 28px 0;
+  }
+
+  /* ── FLOATING HEARTS ── */
+  .float-heart {
+    position: fixed;
+    font-size: var(--fs);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: heartFloat var(--hd) var(--hdelay) ease-in-out infinite;
+  }
+
+  @keyframes heartFloat {
+    0%   { opacity:0; transform: translateY(0) scale(.7) rotate(var(--rot)); }
+    15%  { opacity:.7; }
+    70%  { opacity:.4; }
+    100% { opacity:0; transform: translateY(-90vh) scale(1.1) rotate(calc(var(--rot) + 40deg)) translateX(var(--hx)); }
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(232,201,122,.35);
+    letter-spacing: .2em;
+    font-style: italic;
+    animation: fadeIn 1s 2s ease both;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    #moon-wrap { width: 80px; top: 4vh; right: 5vw; }
+    .moon { width: 80px; height: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- Moon -->
+<div id="moon-wrap">
+  <div class="moon-halo"></div>
+  <div class="moon"></div>
+</div>
+
+<!-- Main scene -->
+<div class="scene">
+
+  <div class="header">
+    <div class="tagline">✦ &nbsp; 5 months of us &nbsp; ✦</div>
+    <div class="title">Happy Anniversary<br>Loveee 💖</div>
+    <div class="subtitle">for fidha minu &nbsp;·&nbsp; always &amp; forever</div>
+  </div>
+
+  <div class="letter-card">
+    <div class="inner-border"></div>
+
+    <div class="to-line">My Prettiest Happiness,</div>
+
+    <div class="letter-body">
+
+      <p>
+        Ee 5 months enikk just <span class="gold-word">time alla</span>…
+        oro call'um, oro fight'um, oro smile'um, oro <span class="heart-inline">"miss you"</span>vum —
+        ente happiest memories aanu <span class="heart-inline">💌</span>
+      </p>
+
+      <p>
+        Ee month nammalk oru addi undayi… ath settle aavan oru day eduthu…
+        aa 1 day il thanne enikk manasilayi —
+        <span class="gold-word">ninne illathe ente day complete alla</span> <span class="heart-inline">🥺</span>
+      </p>
+
+      <p>
+        Sorry ketto lovee… sometimes njan over aavum, deshyapedum…
+        pakshe oru karyam mathram change aavilla —
+        <span class="lav-word">ente sneham ninod</span> <span class="heart-inline">🫶</span>
+      </p>
+
+      <p>
+        Ninte koode samsarikkumbo time fast aayi pokum,
+        pakshe ninne miss cheyyumbo oro minute'um slow aavum <span class="heart-inline">🥹</span>
+      </p>
+
+      <p>
+        5 months kazhinju… but honestly,
+        <span class="gold-word">ith just beginning mathram aanu</span>…
+        enikk 5 months alla vendath —
+        5 years'um… lifetime'um… <span class="lav-word">forever'um</span> ninne thanne aanu <span class="heart-inline">💍❤️</span>
+      </p>
+
+      <p>
+        Iniyum fights undaavam, misunderstandings undaavam…
+        pakshe athinte end il nammalk rand perum
+        <span class="gold-word">onnich thanne undaavanam</span> <span class="heart-inline">🤍</span><br>
+        Because… among all the people in this world,
+        <span class="lav-word">ente heart choose cheythath ninne aanu</span> <span class="heart-inline">🫵❤️</span>
+      </p>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="big-question">
+      Will you stay with me…<br>today, tomorrow, and forever? 🥹💞
+    </div>
+
+    <div class="sign-off">
+      — With all my love, always 💖
+    </div>
+  </div>
+
+  <div class="footer">✦ &nbsp; written under the same moon &nbsp; ✦</div>
+
+</div>
+
+<script>
+// ── STARFIELD ──
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [];
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initStars(); });
+
+function initStars() {
+  stars = [];
+  const count = Math.floor((W * H) / 3800);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.4 + .3,
+      alpha: Math.random() * .7 + .15,
+      speed: Math.random() * .004 + .001,
+      phase: Math.random() * Math.PI * 2,
+      color: Math.random() < .1 ? '#f4a4b8' : Math.random() < .15 ? '#c4aee8' : '#ffffff'
+    });
+  }
+}
+initStars();
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, W, H);
+  for (const s of stars) {
+    const a = s.alpha * (.6 + .4 * Math.sin(t * s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.globalAlpha = a;
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ── SHOOTING STARS ──
+function spawnShoot() {
+  const el = document.createElement('div');
+  el.className = 'shoot';
+  const x = Math.random() * W * .7;
+  const y = Math.random() * H * .4;
+  const len = 80 + Math.random() * 100;
+  const angle = 30 + Math.random() * 20;
+  const rad = angle * Math.PI / 180;
+  el.style.cssText = `
+    left:${x}px; top:${y}px;
+    width:${len}px;
+    transform: rotate(${angle}deg);
+    --d:${2 + Math.random() * 2}s;
+    --delay:${Math.random() * 8}s;
+    --tx:${Math.cos(rad)*len*4}px;
+    --ty:${Math.sin(rad)*len*4}px;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 12000);
+}
+for (let i = 0; i < 6; i++) setTimeout(spawnShoot, i * 1800);
+setInterval(spawnShoot, 3500);
+
+// ── PETALS ──
+const petalColors = ['#f4a4b8', '#c4aee8', '#e8c97a', '#f9c6d8'];
+function spawnPetal() {
+  const el = document.createElement('div');
+  el.className = 'petal';
+  el.style.cssText = `
+    left:${Math.random()*100}vw;
+    top:${-10 - Math.random()*20}px;
+    background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+    opacity:${.4 + Math.random()*.4};
+    --pd:${5 + Math.random()*6}s;
+    --pdelay:${Math.random()*3}s;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 12000);
+}
+for (let i = 0; i < 8; i++) setTimeout(spawnPetal, i * 800);
+setInterval(spawnPetal, 1800);
+
+// ── FLOATING HEARTS ──
+const heartEmojis = ['❤️','🥹','💖','💌','🫶','💞','🌸'];
+function spawnHeart() {
+  const el = document.createElement('div');
+  el.className = 'float-heart';
+  el.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  el.style.cssText = `
+    left:${5 + Math.random()*90}vw;
+    bottom:${-5}vh;
+    --fs:${14 + Math.random()*14}px;
+    --hd:${6 + Math.random()*5}s;
+    --hdelay:${Math.random()*4}s;
+    --rot:${-20 + Math.random()*40}deg;
+    --hx:${-30 + Math.random()*60}px;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 14000);
+}
+for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 1200);
+setInterval(spawnHeart, 2500);
+
+// letter floats via CSS @keyframes letterFloat — no JS override needed
+
+// ── MOON PARALLAX ──
+const moonWrap = document.getElementById('moon-wrap');
+document.addEventListener('mousemove', e => {
+  const mx = (e.clientX / window.innerWidth - .5) * 14;
+  const my = (e.clientY / window.innerHeight - .5) * 10;
+  moonWrap.style.transform = `translate(${mx}px, ${my}px)`;
+});
+
+// ── ANIMATION LOOP ──
+let t = 0;
+function loop(ts) {
+  t = ts / 1000;
+  drawStars(t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
